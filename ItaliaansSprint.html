@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Italiaans Sprint</title>
+  <style>
+    :root {
+      --bg: #f7f4ed;
+      --panel: #fffdf8;
+      --ink: #1f2933;
+      --muted: #667085;
+      --border: #ded7c9;
+      --accent: #1f7a4d;
+      --accent-dark: #145a38;
+      --soft: #e8f3ec;
+      --soft2: #f1eadf;
+      --danger: #b42318;
+      --shadow: 0 10px 25px rgba(31, 41, 51, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #f7f4ed 0%, #efe6d8 100%);
+      color: var(--ink);
+    }
+    .app { max-width: 1150px; margin: 0 auto; padding: 20px; }
+    header { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; }
+    h2, h3 { margin-top: 0; }
+    .subtitle { color: var(--muted); margin-top: 6px; }
+    .badge { padding: 10px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); font-weight: 650; }
+    nav { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 18px; padding-bottom: 3px; }
+    button, select, input { font: inherit; }
+    .tab { border: 1px solid var(--border); background: var(--panel); color: var(--ink); padding: 10px 14px; border-radius: 14px; cursor: pointer; min-width: fit-content; }
+    .tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { background: rgba(255,253,248,.96); border: 1px solid var(--border); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
+    .span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; }
+    .muted { color: var(--muted); } .small { font-size: 13px; } .hidden { display: none !important; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .space-between { justify-content: space-between; }
+    .btn { border: 0; border-radius: 14px; padding: 10px 14px; background: var(--accent); color: white; cursor: pointer; font-weight: 650; }
+    .btn.secondary { background: var(--soft2); color: var(--ink); border: 1px solid var(--border); }
+    .btn.danger { background: #fff1f0; color: var(--danger); border: 1px solid #f5c2bd; }
+    .pill { display: inline-flex; padding: 6px 10px; border-radius: 999px; background: var(--soft); color: var(--accent-dark); font-weight: 650; font-size: 13px; border: 1px solid #cfe5d7; }
+    ul.clean { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    ul.clean li { padding: 12px; border-radius: 16px; border: 1px solid var(--border); background: #fffaf1; }
+    .italian { font-size: 22px; font-weight: 750; }
+    .translation { color: var(--muted); margin-top: 2px; }
+    .flashcard { min-height: 260px; display: grid; place-items: center; text-align: center; cursor: pointer; user-select: none; border: 2px dashed #cdbf9f; background: radial-gradient(circle at top left,#fffdf8 0%,#f8efe0 100%); }
+    .flashcard .main { font-size: clamp(34px, 6vw, 64px); font-weight: 800; letter-spacing: -0.05em; }
+    .flashcard .sub { margin-top: 12px; font-size: 20px; color: var(--muted); }
+    input, select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: #fffdf8; color: var(--ink); }
+    .divider { height: 1px; background: var(--border); margin: 16px 0; }
+    .checklist { display: grid; gap: 10px; }
+    .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fffaf1; border: 1px solid var(--border); }
+    .check-item input { width: auto; }
+    .progress-bar { height: 12px; background: #e6ded0; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s ease; }
+    .stat { display: grid; gap: 4px; padding: 14px; border-radius: 18px; background: #fffaf1; border: 1px solid var(--border); }
+    .stat strong { font-size: 26px; }
+    .quiz-option { width: 100%; text-align: left; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: #fffaf1; cursor: pointer; margin-bottom: 10px; }
+    .quiz-option.correct { border-color: var(--accent); background: #e8f3ec; }
+    .quiz-option.wrong { border-color: var(--danger); background: #fff1f0; }
+    .answer-box { margin-top: 12px; padding: 12px; border-radius: 14px; background: #fffaf1; border: 1px solid var(--border); }
+    @media (max-width: 850px) {
+      header { grid-template-columns: 1fr; }
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+      .app { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Italiaans Sprint</h1>
+      <div class="subtitle">30 dagen basis Italiaans, gericht op luisteren en spreken.</div>
+    </div>
+    <div class="badge" id="dayBadge">Dag 1 / 30</div>
+  </header>
+
+  <nav>
+    <button class="tab active" data-screen="today">Vandaag</button>
+    <button class="tab" data-screen="cards">Flashcards</button>
+    <button class="tab" data-screen="phrases">Zinnen oefenen</button>
+    <button class="tab" data-screen="quiz">Quiz</button>
+    <button class="tab" data-screen="speaking">Spreken</button>
+    <button class="tab" data-screen="progress">Voortgang</button>
+    <button class="tab" data-screen="settings">Instellingen</button>
+  </nav>
+
+  <main>
+    <section id="today" class="screen">
+      <div class="grid">
+        <div class="card span-8">
+          <div class="row space-between">
+            <div>
+              <span class="pill" id="phaseLabel">Week 1</span>
+              <h2 id="lessonTitle">Vandaag</h2>
+              <p class="muted" id="lessonGoal"></p>
+            </div>
+            <button class="btn secondary" id="speakLessonBtn">Lees Italiaans voor</button>
+          </div>
+          <div class="divider"></div>
+          <h3>Woorden van vandaag</h3>
+          <ul class="clean" id="todayWords"></ul>
+          <h3 style="margin-top:18px;">Zinnen van vandaag</h3>
+          <ul class="clean" id="todayPhrases"></ul>
+        </div>
+        <div class="card span-4">
+          <h3>Dagelijkse routine</h3>
+          <div class="checklist" id="dailyChecklist"></div>
+          <div class="divider"></div>
+          <button class="btn" id="completeTodayBtn">Markeer vandaag als gedaan</button>
+          <p class="muted small">De app onthoudt je voortgang lokaal in deze browser.</p>
+        </div>
+        <div class="card span-12">
+          <h3>Mini-grammatica</h3>
+          <p id="grammarText"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="screen hidden">
+      <div class="grid">
+        <div class="card span-8 flashcard" id="flashcard">
+          <div>
+            <div class="main" id="cardMain">ciao</div>
+            <div class="sub" id="cardSub">Tik om vertaling te tonen</div>
+          </div>
+        </div>
+        <div class="card span-4">
+          <h2>Flashcards</h2>
+          <p class="muted">Alleen woorden tot en met vandaag.</p>
+          <div class="row">
+            <button class="btn" id="knownCardBtn">Ik wist het</button>
+            <button class="btn secondary" id="unknownCardBtn">Nog oefenen</button>
+          </div>
+          <div class="divider"></div>
+          <button class="btn secondary" id="speakCardBtn">Uitspraak</button>
+          <button class="btn secondary" id="nextCardBtn">Volgende</button>
+          <p class="muted small" id="cardCounter"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="phrases" class="screen hidden">
+      <div class="grid">
+        <div class="card span-12">
+          <div class="row space-between">
+            <div>
+              <h2>Zinnen oefenen</h2>
+              <p class="muted">Spreek het antwoord hardop uit. Schrijven is niet nodig.</p>
+            </div>
+            <select id="phraseFilter">
+              <option value="learned">Tot en met vandaag</option>
+              <option value="today">Alleen vandaag</option>
+              <option value="all">Alles bekijken</option>
+              <option value="basis">Basis</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="hotel">Hotel</option>
+              <option value="winkel">Winkel</option>
+              <option value="reizen">Reizen</option>
+              <option value="nood">Nood/verwarring</option>
+            </select>
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn secondary" id="modeItNlBtn">IT → NL</button>
+            <button class="btn secondary" id="modeNlItBtn">NL → IT</button>
+            <button class="btn secondary" id="modeDictationBtn">Dictee</button>
+            <button class="btn secondary" id="speakPhraseBtn">Luister</button>
+          </div>
+          <div style="margin-top:16px;">
+            <span class="pill" id="phrasePracticeCounter">1 / 1</span>
+            <div class="italian" id="phrasePracticeText" style="margin-top:12px;"></div>
+            <div class="translation" id="phrasePracticeInstruction"></div>
+            <div class="answer-box">Spreek je antwoord hardop uit. Gebruik daarna “Toon/verberg antwoord”.</div>
+            <div class="answer-box hidden" id="phrasePracticeAnswer"></div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn" id="togglePhraseAnswerBtn">Toon/verberg antwoord</button>
+            <button class="btn secondary" id="nextPhrasePracticeBtn">Volgende zin</button>
+          </div>
+          <div class="divider"></div>
+          <h3>Overzicht</h3>
+          <ul class="clean" id="phraseOverview"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen hidden">
+      <div class="grid">
+        <div class="card span-8">
+          <h2>Quiz</h2>
+          <p class="muted">Alleen woorden en zinnen tot en met vandaag.</p>
+          <div class="italian" id="quizQuestion"></div>
+          <div class="divider"></div>
+          <div id="quizOptions"></div>
+          <button class="btn secondary" id="newQuizBtn">Nieuwe vraag</button>
+        </div>
+        <div class="card span-4">
+          <h3>Score</h3>
+          <div class="stat"><span>Juist</span><strong id="quizRight">0</strong></div>
+          <div style="height:10px"></div>
+          <div class="stat"><span>Fout</span><strong id="quizWrong">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speaking" class="screen hidden">
+      <div class="grid">
+        <div class="card span-6">
+          <h2>Spreekdrill</h2>
+          <p class="muted">Luister, zeg luidop na, herhaal drie keer, dan pas verder.</p>
+          <div class="pill" id="speakDrillCounter">1 / 1</div>
+          <div class="italian" id="speakDrillItalian" style="margin-top:14px;"></div>
+          <div class="translation" id="speakDrillDutch"></div>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn secondary" id="speakOneDrillBtn">Luister</button>
+            <button class="btn" id="nextDrillBtn">Volgende zin</button>
+          </div>
+        </div>
+        <div class="card span-6">
+          <h2>Basisgesprek</h2>
+          <p class="muted">Lees eerst mee, daarna zonder naar het scherm te kijken.</p>
+          <ul class="clean" id="speakingDrill"></ul>
+          <button class="btn secondary" id="speakDrillBtn">Volledig gesprek voorlezen</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress" class="screen hidden">
+      <div class="grid">
+        <div class="card span-12">
+          <h2>Voortgang</h2>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <p id="progressText"></p>
+        </div>
+        <div class="card span-4"><div class="stat"><span>Dagen voltooid</span><strong id="daysDone">0</strong></div></div>
+        <div class="card span-4"><div class="stat"><span>Woorden gekend</span><strong id="knownWords">0</strong></div></div>
+        <div class="card span-4"><div class="stat"><span>Quiz totaal</span><strong id="quizTotal">0</strong></div></div>
+      </div>
+    </section>
+
+    <section id="settings" class="screen hidden">
+      <div class="grid">
+        <div class="card span-6">
+          <h2>Instellingen</h2>
+          <label>Startdatum</label>
+          <input type="date" id="startDate" />
+          <div class="divider"></div>
+          <label>Italiaanse stem</label>
+          <select id="voiceSelect"></select>
+          <p class="muted small">Kies bij voorkeur een stem met taalcode it-IT. Op iPad moet je soms eerst een Italiaanse stem installeren.</p>
+          <label>Spreeksnelheid</label>
+          <input type="range" id="speechRate" min="0.65" max="1.05" step="0.01" />
+          <div class="row" style="margin-top:12px;">
+            <button class="btn" id="saveSettingsBtn">Opslaan</button>
+            <button class="btn secondary" id="testVoiceBtn">Test stem</button>
+          </div>
+        </div>
+        <div class="card span-6">
+          <h2>Reset</h2>
+          <p class="muted">Gebruik dit alleen als je volledig opnieuw wilt beginnen.</p>
+          <button class="btn danger" id="resetBtn">Alle voortgang wissen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+'use strict';
+const words = [
+  ['ciao','hallo / dag','basis'],['buongiorno','goedemorgen / goedendag','basis'],['buonasera','goedenavond','basis'],
+  ['grazie','dank u','basis'],['prego','alstublieft / graag gedaan','basis'],['scusi','excuseer','basis'],
+  ['io','ik','basis'],['tu','jij','basis'],['lei','u / zij','basis'],['noi','wij','basis'],
+  ['essere','zijn','werkwoord'],['avere','hebben','werkwoord'],['andare','gaan','werkwoord'],['fare','doen / maken','werkwoord'],
+  ['volere','willen','werkwoord'],['potere','kunnen / mogen','werkwoord'],['sapere','weten / kunnen','werkwoord'],
+  ['parlare','spreken','werkwoord'],['capire','begrijpen','werkwoord'],['mangiare','eten','werkwoord'],['bere','drinken','werkwoord'],
+  ['acqua','water','restaurant'],['caffè','koffie','restaurant'],['vino','wijn','restaurant'],['pane','brood','restaurant'],
+  ['conto','rekening','restaurant'],['tavolo','tafel','restaurant'],['camera','kamer','hotel'],['prenotazione','reservatie','hotel'],
+  ['negozio','winkel','winkel'],['taglia','maat','winkel'],['prezzo','prijs','winkel'],['stazione','station','reizen'],
+  ['aeroporto','luchthaven','reizen'],['destra','rechts','reizen'],['sinistra','links','reizen'],['dove','waar','vraag'],
+  ['quando','wanneer','vraag'],['quanto','hoeveel','vraag'],['perché','waarom','vraag'],['come','hoe','vraag'],
+  ['oggi','vandaag','tijd'],['domani','morgen','tijd'],['ieri','gisteren','tijd'],['adesso','nu','tijd'],
+  ['lavoro','werk','dagelijks'],['casa','huis','dagelijks'],['famiglia','familie','dagelijks'],['macchina','auto','dagelijks']
+];
+const phrases = [
+  ['Mi chiamo Jurgen.','Ik heet Jurgen.','basis'],['Sono belga.','Ik ben Belg.','basis'],['Parlo un po’ italiano.','Ik spreek een beetje Italiaans.','basis'],
+  ['Non capisco.','Ik begrijp het niet.','nood'],['Può ripetere, per favore?','Kunt u herhalen, alstublieft?','nood'],['Può parlare più lentamente?','Kunt u trager spreken?','nood'],
+  ['Come si dice questo in italiano?','Hoe zeg je dit in het Italiaans?','basis'],['Vorrei un caffè.','Ik zou graag een koffie willen.','restaurant'],
+  ['Vorrei un’acqua naturale.','Ik zou graag plat water willen.','restaurant'],['Il conto, per favore.','De rekening, alstublieft.','restaurant'],
+  ['Posso pagare con carta?','Kan ik met kaart betalen?','restaurant'],['Ha un tavolo libero?','Heeft u een vrije tafel?','restaurant'],
+  ['Ho una prenotazione.','Ik heb een reservatie.','hotel'],['Vorrei fare il check-in.','Ik zou graag willen inchecken.','hotel'],
+  ['A che ora è la colazione?','Hoe laat is het ontbijt?','hotel'],['C’è il parcheggio?','Is er parking?','hotel'],
+  ['Sto cercando questo.','Ik zoek dit.','winkel'],['Avete questo in un’altra taglia?','Heeft u dit in een andere maat?','winkel'],
+  ['Posso provarlo?','Mag ik het passen?','winkel'],['È troppo caro.','Het is te duur.','winkel'],
+  ['Dov’è la stazione?','Waar is het station?','reizen'],['Quanto tempo ci vuole?','Hoe lang duurt het?','reizen'],
+  ['Vorrei andare al centro.','Ik zou naar het centrum willen gaan.','reizen'],['Devo andare a casa.','Ik moet naar huis gaan.','basis'],
+  ['Ho bisogno di aiuto.','Ik heb hulp nodig.','nood'],['Va bene.','Dat is goed.','basis'],['Mi dispiace.','Het spijt me.','basis'],
+  ['Non parlo bene italiano.','Ik spreek niet goed Italiaans.','nood']
+];
+const grammarByWeek = [
+  'Focus op uitspraak en de werkwoorden essere en avere. Essere: io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono. Avere: io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno.',
+  'Focus op lidwoorden en regelmatige werkwoorden op -are. Bijvoorbeeld parlare: io parlo, tu parli, lui/lei parla, noi parliamo, voi parlate, loro parlano.',
+  'Focus op kernwerkwoorden: andare, fare, volere, potere. Gebruik vooral vaste blokken: vorrei, posso, devo, vado.',
+  'Focus op automatiseren. Maak korte zinnen zonder te lang te vertalen: ik wil, ik moet, ik kan, ik ga, ik heb nodig.'
+];
+const speakingLines = [
+  ['Buongiorno, mi chiamo Jurgen.','Goedendag, ik heet Jurgen.'],['Sono belga e vivo in Belgio.','Ik ben Belg en woon in België.'],
+  ['Parlo olandese, inglese e un po’ italiano.','Ik spreek Nederlands, Engels en een beetje Italiaans.'],['Sono consulente SAP.','Ik ben SAP-consultant.'],
+  ['Vorrei imparare l’italiano velocemente.','Ik zou snel Italiaans willen leren.'],['Non parlo ancora bene, ma capisco un po’.','Ik spreek nog niet goed, maar ik begrijp een beetje.'],
+  ['Può parlare più lentamente, per favore?','Kunt u trager spreken, alstublieft?']
+];
+function defaultState(){return{startDate:new Date().toISOString().slice(0,10),completedDays:[],known:{},quizRight:0,quizWrong:0,checklist:{},voiceURI:'',speechRate:0.82};}
+let state=loadState(), currentCardIndex=0, cardFlipped=false, phrasePracticeIndex=0, phrasePracticeMode='nl-it', phraseAnswerVisible=false, currentQuiz=null, speakDrillIndex=0;
+function $(id){return document.getElementById(id);}
+function loadState(){try{return Object.assign(defaultState(),JSON.parse(localStorage.getItem('italianSprintState')||'{}'));}catch(e){return defaultState();}}
+function saveState(){localStorage.setItem('italianSprintState',JSON.stringify(state));}
+function escapeHtml(v){return String(v).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
+function dayNumber(){const start=new Date(state.startDate+'T00:00:00');const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.min(Math.max(Math.floor((today-start)/86400000)+1,1),30);}
+function weekForDay(d){return Math.min(Math.ceil(d/7),4);}
+function lessonForDay(day){const topics=['Begroeten en jezelf voorstellen','Essere: zijn','Avere: hebben','Getallen en beleefd vragen','Restaurantbasis','Niet begrijpen en herhalen','Herhaling week 1','Lidwoorden en eten/drinken','Restaurantgesprek','Hotelbasis','Winkelbasis','Richting vragen','Regelmatige werkwoorden','Herhaling week 2','Andare: gaan','Fare: doen/maken','Volere: willen','Potere: kunnen/mogen','Dagelijkse routine','Korte gesprekken','Herhaling week 3','Zelf voorstellen zonder script','Restaurant rollenspel','Hotel en winkel rollenspel','Reizen en richting vragen','Problemen uitleggen','10 zinnen spontaan spreken','Volledig basisgesprek','Eindherhaling','Vrije oefendag'];const week=weekForDay(day);return{title:'Dag '+day+': '+(topics[day-1]||'Herhaling'),phase:'Week '+week,goal:week===1?'Vandaag bouw je overlevingszinnen en uitspraak op.':week===2?'Vandaag oefen je praktische situaties.':week===3?'Vandaag bouw je korte zinnen met kernwerkwoorden.':'Vandaag automatiseer je spreken en begrip.',grammar:grammarByWeek[week-1]};}
+function wordsForDay(day){const start=((day-1)*5)%words.length;return Array.from({length:8},(_,i)=>words[(start+i)%words.length]);}
+function phrasesForDay(day){const start=((day-1)*3)%phrases.length;return Array.from({length:5},(_,i)=>phrases[(start+i)%phrases.length]);}
+function learnedWords(){const m=new Map();for(let d=1;d<=dayNumber();d++)wordsForDay(d).forEach(w=>m.set(w[0],w));return Array.from(m.values());}
+function learnedPhrases(){const m=new Map();for(let d=1;d<=dayNumber();d++)phrasesForDay(d).forEach(p=>m.set(p[0],p));return Array.from(m.values());}
+function filteredPhrases(){const filter=$('phraseFilter')?$('phraseFilter').value:'learned';if(filter==='today')return phrasesForDay(dayNumber());if(filter==='all')return phrases;if(filter==='learned')return learnedPhrases();return learnedPhrases().filter(p=>p[2]===filter);}
+function speak(text){if(!text||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=Number(state.speechRate||0.82);u.pitch=1;const voices=window.speechSynthesis.getVoices();const selected=voices.find(v=>v.voiceURI===state.voiceURI);const italian=voices.find(v=>v.lang&&v.lang.toLowerCase()==='it-it')||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));if(selected||italian)u.voice=selected||italian;window.speechSynthesis.speak(u);}
+function renderToday(){const day=dayNumber(), lesson=lessonForDay(day);$('dayBadge').textContent='Dag '+day+' / 30';$('phaseLabel').textContent=lesson.phase;$('lessonTitle').textContent=lesson.title;$('lessonGoal').textContent=lesson.goal;$('grammarText').textContent=lesson.grammar;$('todayWords').innerHTML=wordsForDay(day).map(w=>'<li><div class="row space-between"><div><div class="italian">'+escapeHtml(w[0])+'</div><div class="translation">'+escapeHtml(w[1])+'</div></div><button class="btn secondary speak-word" data-text="'+escapeHtml(w[0])+'">Uitspraak</button></div></li>').join('');$('todayPhrases').innerHTML=phrasesForDay(day).map(p=>'<li><div class="row space-between"><div><div class="italian">'+escapeHtml(p[0])+'</div><div class="translation">'+escapeHtml(p[1])+'</div></div><button class="btn secondary speak-word" data-text="'+escapeHtml(p[0])+'">Uitspraak</button></div></li>').join('');renderChecklist(day);}
+function renderChecklist(day){const items=['10 minuten woorden herhalen','15 minuten zinnen luidop lezen','10 minuten flashcards','10 minuten quiz','5 minuten spreken'];const key=String(day);if(!state.checklist[key])state.checklist[key]={};$('dailyChecklist').innerHTML=items.map((item,i)=>'<label class="check-item"><input type="checkbox" data-day="'+day+'" data-index="'+i+'" '+(state.checklist[key][i]?'checked':'')+'><span>'+escapeHtml(item)+'</span></label>').join('');}
+function renderFlashcard(){const pool=learnedWords();if(!pool.length)return;currentCardIndex=currentCardIndex%pool.length;const c=pool[currentCardIndex];$('cardMain').textContent=cardFlipped?c[1]:c[0];$('cardSub').textContent=cardFlipped?c[0]:'Tik om vertaling te tonen';$('cardCounter').textContent=(currentCardIndex+1)+' / '+pool.length+' — alleen woorden tot en met vandaag';}
+function renderPhrases(){const pool=filteredPhrases();$('phraseOverview').innerHTML=pool.length?pool.map(p=>'<li><span class="pill">'+escapeHtml(p[2])+'</span><div class="italian" style="margin-top:8px;">'+escapeHtml(p[0])+'</div><div class="translation">'+escapeHtml(p[1])+'</div></li>').join(''):'<li><div class="translation">Nog geen zinnen in deze categorie geleerd.</div></li>';renderPhrasePractice();}
+function renderPhrasePractice(){const pool=filteredPhrases();if(!pool.length){$('phrasePracticeCounter').textContent='0 / 0';$('phrasePracticeText').textContent='Nog geen zinnen beschikbaar.';$('phrasePracticeInstruction').textContent='';$('phrasePracticeAnswer').classList.add('hidden');return;}phrasePracticeIndex=phrasePracticeIndex%pool.length;const p=pool[phrasePracticeIndex];$('phrasePracticeCounter').textContent=(phrasePracticeIndex+1)+' / '+pool.length;if(phrasePracticeMode==='it-nl'){$('phrasePracticeText').textContent=p[0];$('phrasePracticeInstruction').textContent='Vertaal hardop naar het Nederlands.';$('phrasePracticeAnswer').textContent=p[1];}else if(phrasePracticeMode==='dictation'){$('phrasePracticeText').textContent='Luister en zeg de Italiaanse zin na.';$('phrasePracticeInstruction').textContent='Klik op “Luister”. Herhaal luidop. Controleer daarna.';$('phrasePracticeAnswer').textContent=p[0];}else{$('phrasePracticeText').textContent=p[1];$('phrasePracticeInstruction').textContent='Vertaal hardop naar het Italiaans.';$('phrasePracticeAnswer').textContent=p[0];}$('phrasePracticeAnswer').classList.toggle('hidden',!phraseAnswerVisible);}
+function makeQuiz(){const pool=learnedWords().map(w=>({it:w[0],nl:w[1]})).concat(learnedPhrases().map(p=>({it:p[0],nl:p[1]})));if(!pool.length)return;currentQuiz=pool[Math.floor(Math.random()*pool.length)];const options=[currentQuiz.nl];while(options.length<4&&options.length<pool.length){const c=pool[Math.floor(Math.random()*pool.length)].nl;if(!options.includes(c))options.push(c);}shuffle(options);$('quizQuestion').textContent=currentQuiz.it;$('quizOptions').innerHTML=options.map(o=>'<button class="quiz-option" data-answer="'+escapeHtml(o)+'">'+escapeHtml(o)+'</button>').join('');}
+function renderQuizScore(){$('quizRight').textContent=state.quizRight;$('quizWrong').textContent=state.quizWrong;}
+function renderSpeaking(){$('speakingDrill').innerHTML=speakingLines.map(l=>'<li><div class="italian">'+escapeHtml(l[0])+'</div><div class="translation">'+escapeHtml(l[1])+'</div></li>').join('');renderSingleSpeakDrill();}
+function renderSingleSpeakDrill(){const l=speakingLines[speakDrillIndex%speakingLines.length];$('speakDrillCounter').textContent=(speakDrillIndex+1)+' / '+speakingLines.length;$('speakDrillItalian').textContent=l[0];$('speakDrillDutch').textContent=l[1];}
+function renderProgress(){const completed=Array.from(new Set(state.completedDays)).length, known=Object.values(state.known||{}).filter(Boolean).length, quizTotal=state.quizRight+state.quizWrong, pct=Math.round((completed/30)*100);$('progressFill').style.width=pct+'%';$('progressText').textContent=pct+'% van het 30-dagenprogramma voltooid.';$('daysDone').textContent=completed;$('knownWords').textContent=known;$('quizTotal').textContent=quizTotal;}
+function renderSettings(){$('startDate').value=state.startDate;$('speechRate').value=state.speechRate||0.82;renderVoices();}
+function renderVoices(){const select=$('voiceSelect');if(!select||!('speechSynthesis'in window))return;const voices=window.speechSynthesis.getVoices();const italian=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));const list=italian.length?italian:voices;if(!list.length){select.innerHTML='<option value="">Geen stemmen gevonden</option>';return;}select.innerHTML=list.map(v=>'<option value="'+escapeHtml(v.voiceURI)+'">'+escapeHtml(v.name+' — '+v.lang+(v.lang&&v.lang.toLowerCase().startsWith('it')?'':' (niet Italiaans)'))+'</option>').join('');const preferred=list.find(v=>v.voiceURI===state.voiceURI)||list.find(v=>v.lang&&v.lang.toLowerCase()==='it-it')||list[0];if(preferred)select.value=preferred.voiceURI;}
+function renderAll(){renderToday();renderFlashcard();renderPhrases();renderQuizScore();renderSpeaking();renderProgress();renderSettings();makeQuiz();}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+function bindEvents(){document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{const target=tab.dataset.screen;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab));document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==target));}));
+document.body.addEventListener('click',e=>{const sb=e.target.closest('.speak-word');if(sb)speak(sb.dataset.text);const qb=e.target.closest('.quiz-option');if(qb&&currentQuiz){document.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);const ans=qb.dataset.answer;if(ans===currentQuiz.nl){qb.classList.add('correct');state.quizRight++;}else{qb.classList.add('wrong');document.querySelectorAll('.quiz-option').forEach(b=>{if(b.textContent===currentQuiz.nl)b.classList.add('correct');});state.quizWrong++;}saveState();renderQuizScore();renderProgress();}});
+$('dailyChecklist').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const d=e.target.dataset.day,i=e.target.dataset.index;if(!state.checklist[d])state.checklist[d]={};state.checklist[d][i]=e.target.checked;saveState();});
+$('completeTodayBtn').addEventListener('click',()=>{const d=dayNumber();if(!state.completedDays.includes(d))state.completedDays.push(d);saveState();renderProgress();alert('Dag '+d+' gemarkeerd als voltooid.');});
+$('speakLessonBtn').addEventListener('click',()=>{const d=dayNumber();speak(wordsForDay(d).map(w=>w[0]).concat(phrasesForDay(d).map(p=>p[0])).join('. '));});
+$('flashcard').addEventListener('click',()=>{cardFlipped=!cardFlipped;renderFlashcard();});
+$('knownCardBtn').addEventListener('click',e=>{e.stopPropagation();const p=learnedWords();if(p.length){state.known[p[currentCardIndex][0]]=true;currentCardIndex=(currentCardIndex+1)%p.length;}saveState();cardFlipped=false;renderFlashcard();renderProgress();});
+$('unknownCardBtn').addEventListener('click',e=>{e.stopPropagation();const p=learnedWords();if(p.length){state.known[p[currentCardIndex][0]]=false;currentCardIndex=(currentCardIndex+1)%p.length;}saveState();cardFlipped=false;renderFlashcard();renderProgress();});
+$('nextCardBtn').addEventListener('click',e=>{e.stopPropagation();const p=learnedWords();if(p.length)currentCardIndex=(currentCardIndex+1)%p.length;cardFlipped=false;renderFlashcard();});
+$('speakCardBtn').addEventListener('click',e=>{e.stopPropagation();const p=learnedWords();if(p.length)speak(p[currentCardIndex][0]);});
+$('phraseFilter').addEventListener('change',()=>{phrasePracticeIndex=0;phraseAnswerVisible=false;renderPhrases();});
+$('modeItNlBtn').addEventListener('click',()=>{phrasePracticeMode='it-nl';phraseAnswerVisible=false;renderPhrasePractice();});
+$('modeNlItBtn').addEventListener('click',()=>{phrasePracticeMode='nl-it';phraseAnswerVisible=false;renderPhrasePractice();});
+$('modeDictationBtn').addEventListener('click',()=>{phrasePracticeMode='dictation';phraseAnswerVisible=false;renderPhrasePractice();});
+$('togglePhraseAnswerBtn').addEventListener('click',()=>{phraseAnswerVisible=!phraseAnswerVisible;renderPhrasePractice();});
+$('nextPhrasePracticeBtn').addEventListener('click',()=>{const p=filteredPhrases();if(p.length)phrasePracticeIndex=(phrasePracticeIndex+1)%p.length;phraseAnswerVisible=false;renderPhrasePractice();});
+$('speakPhraseBtn').addEventListener('click',()=>{const p=filteredPhrases();if(p.length)speak(p[phrasePracticeIndex][0]);});
+$('newQuizBtn').addEventListener('click',makeQuiz);
+$('speakOneDrillBtn').addEventListener('click',()=>speak(speakingLines[speakDrillIndex%speakingLines.length][0]));
+$('nextDrillBtn').addEventListener('click',()=>{speakDrillIndex=(speakDrillIndex+1)%speakingLines.length;renderSingleSpeakDrill();});
+$('speakDrillBtn').addEventListener('click',()=>speak(speakingLines.map(l=>l[0]).join(' ')));
+$('saveSettingsBtn').addEventListener('click',()=>{state.startDate=$('startDate').value||state.startDate;state.voiceURI=$('voiceSelect').value||'';state.speechRate=Number($('speechRate').value||0.82);saveState();renderAll();alert('Instellingen opgeslagen.');});
+$('testVoiceBtn').addEventListener('click',()=>{state.voiceURI=$('voiceSelect').value||'';state.speechRate=Number($('speechRate').value||0.82);saveState();speak('Buongiorno, mi chiamo Jurgen. Vorrei imparare l’italiano. Può parlare più lentamente, per favore?');});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Alle voortgang wissen en opnieuw beginnen?'))return;state=defaultState();saveState();renderAll();});
+}
+if('speechSynthesis'in window) window.speechSynthesis.onvoiceschanged=renderVoices;
+bindEvents(); renderAll();
+</script>
+</body>
+</html>
